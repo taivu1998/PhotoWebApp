@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+compiled/
+
+# User-uploaded photos (keep seed images, ignore runtime uploads)
+images/U*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# PDFs and Jupyter notebooks
+*.pdf
+*.ipynb
+.ipynb_checkpoints/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

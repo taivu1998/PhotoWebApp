@@ -1,0 +1,30 @@
+.cs142-topbar-appBar {
+  height: 60;
+  justify-content: 'center';
+}
+
+.cs142-topbar-toolBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs142-topbar-loginText {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs142-topbar-loginButton {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#cs142-topbar-choosePhotoButton {
+  display: none;
+}
+
+.cs142-topbar-link {
+  text-decoration: none;
+  color: white;
+}

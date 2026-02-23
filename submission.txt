@@ -1,0 +1,54 @@
+Project #8 - Submission form
+
+Please fill in this form and submit it with your project #8.
+
+Enter no more than 5 user stories that you did for the assignment that you would like to be
+graded on. For each story include the following information:
+
+Story number and name:
+Story points:
+Brief description to see the story in action:
+
+Total Story Points:
+
+Marketing Video URL (ensure permissions are set to public viewing):
+
+Is it OK with you if we post your Marketing Video URL on the class discussion forum? 
+
+Any special instructions for Grading (should be easy to run app from new machine):
+
+
+************************************ User Stories ************************************
+*
+* Story number and name:  1 - Extend user profile detail with usage 
+* Story points:  3
+* Brief description to see the story in action:
+* The UserDetail page includes the most recently uploaded photo and the photo of that has 
+* the most comments on it, with small thumbnails linking to the UserPhotos view.
+*
+* Story number and name:  3 - Visibility control on photos
+* Story points:  4
+* Brief description to see the story in action:
+* When uploading a new photo (by pushing the button labeled Add Photo on the toolbar), 
+* the logged in user has an option to select which users can see the photo and its comments.
+*
+* Story number and name:  4 - Activity Feed
+* Story points:  4
+* Brief description to see the story in action:
+* When pushing the button labeled Activities on the toolbar, the user can view the 5 most 
+* recent activities that have happened on the web site in reverse chronological order.
+*
+* Story number and name:  8 - Sidebar list marks users with new activity
+* Story points:  3
+* Brief description to see the story in action:
+* The UserList on the nav sidebar displays the last activity done by each user.
+* 
+* Total Story Points: 14
+* 
+* Marketing Video URL (ensure permissions are set to public viewing): https://youtu.be/esJex86otq8
+* 
+* Is it OK with you if we post your Marketing Video URL on the class discussion forum? Yes
+* 
+* Instructions for Grading (should be easy to run app from new machine): None
+
+

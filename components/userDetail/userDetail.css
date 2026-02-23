@@ -1,0 +1,19 @@
+.cs142-userDetail-container {
+    padding: 20px;
+}
+
+.cs142-userDetail-thumbnail-figure {
+    display: flex;
+    max-width: 300px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cs142-userDetail-thumbnail-img {
+    max-width: 250px;
+    max-height: 150px;
+}
+
+.cs142-userDetail-thumbnail-figcaption {
+    text-align: center;
+}

@@ -1,0 +1,10 @@
+.cs142-photoUpload-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#cs142-photoUpload-choosePhotoButton {
+  display: none;
+}

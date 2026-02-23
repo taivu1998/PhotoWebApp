@@ -1,0 +1,15 @@
+.cs142-userLink-container {
+    width: 100%;
+    background-color: #E0FFFF;
+    text-align: center;
+}
+
+.cs142-userLink-link {
+    text-decoration: none;
+    color: #FF00FF;
+}
+
+.cs142-userLink-link-loggedIn {
+    text-decoration: none;
+    color: #DC143C;
+}

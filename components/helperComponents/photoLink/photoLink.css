@@ -1,0 +1,9 @@
+.cs142-photoLink-container {
+    margin-top: 20px;
+}
+
+.cs142-photoLink-link {
+    text-decoration: none;
+    color: #1E90FF;
+    font-size: large;
+}

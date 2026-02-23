@@ -1,0 +1,39 @@
+.cs142-activity-container {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.cs142-activity-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cs142-activity-leftPart {
+    width: 60%;
+    height: 100%;
+}
+
+.cs142-activity-rightPart {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cs142-activity-thumbnail-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cs142-activity-thumbnail-img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.cs142-activity-thumbnail-figcaption {
+    text-align: center;
+}

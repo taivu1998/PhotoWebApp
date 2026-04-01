@@ -75,17 +75,13 @@ class RegisterForm extends React.Component {
     this.setState({registerDescription: event.target.value});
   }
 
-  handleRegisterButtonClick = () => {
+  handleRegisterSubmit = (event) => {
+    event.preventDefault();
+
     if (this.state.registerConfirmPassword !== this.state.registerPassword) {
       this.setState({
-        registerLoginName: undefined,
         registerPassword: undefined,
         registerConfirmPassword: undefined,
-        registerFirstName: undefined,
-        registerLastName: undefined,
-        registerLocation: undefined,
-        registerOccupation: undefined,
-        registerDescription: undefined,
         registerStatus: "Passwords unmatched.",
       });
       return;
@@ -118,21 +114,8 @@ class RegisterForm extends React.Component {
     })
     .catch(error => {
       this.setState({
-        registerLoginName: undefined,
-        registerPassword: undefined,
-        registerConfirmPassword: undefined,
-        registerFirstName: undefined,
-        registerLastName: undefined,
-        registerLocation: undefined,
-        registerOccupation: undefined,
-        registerDescription: undefined,
-        registerStatus: undefined,
+        registerStatus: error.response ? error.response.data : "Failed to register.",
       });
-      if (error.response) {
-        this.setState({
-          registerStatus: error.response.data,
-        });
-      }
     });
   }
 
@@ -142,7 +125,7 @@ class RegisterForm extends React.Component {
         <Typography variant="h4" color="secondary">
           Register a New Account
         </Typography>
-        <form noValidate autoComplete="off" style={{width: "50%", margin: "auto"}}>
+        <form noValidate autoComplete="off" style={{width: "50%", margin: "auto"}} onSubmit={this.handleRegisterSubmit}>
 
           <TextField 
             className="cs142-loginForm-loginUsername" 
@@ -236,7 +219,6 @@ class RegisterForm extends React.Component {
             size="large"
             type="submit"
             fullWidth
-            onClick={this.handleRegisterButtonClick}
             style={{marginTop: "20px", marginBottom: "20px"}}
           >
             Register Me

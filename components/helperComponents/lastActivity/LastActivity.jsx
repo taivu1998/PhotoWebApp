@@ -28,7 +28,8 @@ class LastActivity extends React.Component {
     }
 
     componentDidUpdate(prevProps) {
-      if (this.props.newActivityAddedFlipped !== prevProps.newActivityAddedFlipped) {
+      if (this.props.newActivityAddedFlipped !== prevProps.newActivityAddedFlipped ||
+          this.props.user._id !== prevProps.user._id) {
         this.getLastActivity();
       }
     }

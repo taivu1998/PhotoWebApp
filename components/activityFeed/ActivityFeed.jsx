@@ -42,7 +42,7 @@ class ActivityFeed extends React.Component {
     if (this.state.activities !== undefined) {
       for (let i = 0; i < this.state.activities.length; ++i) {
         listActivities.push(
-          <div key={i} className="cs142-activityFeed-activity">
+          <div key={this.state.activities[i]._id || i} className="cs142-activityFeed-activity">
             <Activity activity={this.state.activities[i]} type="activity-feed"/>
           </div>
         );

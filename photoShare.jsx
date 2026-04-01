@@ -6,6 +6,7 @@ import {
 import {
   Grid, Paper
 } from '@material-ui/core';
+import axios from 'axios';
 import './styles/main.css';
 
 // Import necessary components.
@@ -30,7 +31,24 @@ class PhotoShare extends React.Component {
       newPhotoUploadedFlipped: false,
       newActivityAddedFlipped: false,
       currentView: undefined,
+      authIsPending: true,
     }
+  }
+
+  componentDidMount() {
+    axios.get("/admin/session")
+      .then(output => {
+        const user = output.data;
+        this.setLoggedInUserInfo(user._id, user.first_name);
+      })
+      .catch(error => {
+        this.setState({
+          authIsPending: false,
+        });
+        if (error.response && error.response.status !== 401) {
+          console.log(error.response);
+        }
+      });
   }
 
   setUserInfo = (newUserName, newDisplayMode) => {
@@ -51,6 +69,7 @@ class PhotoShare extends React.Component {
       userIsLoggedIn: true,
       loggedInUserId: loggedInUserId,
       loggedInUserFirstName: loggedInUserFirstName,
+      authIsPending: false,
     });
   }
 
@@ -59,19 +78,23 @@ class PhotoShare extends React.Component {
       userIsLoggedIn: false,
       loggedInUserId: undefined,
       loggedInUserFirstName: "",
+      userName: "",
+      displayMode: "",
+      currentView: undefined,
+      authIsPending: false,
     });
   }
 
   setNewPhotoUploaded = () => {
-    this.setState({
-      newPhotoUploadedFlipped: !this.state.newPhotoUploadedFlipped,
-    });
+    this.setState(prevState => ({
+      newPhotoUploadedFlipped: !prevState.newPhotoUploadedFlipped,
+    }));
   }
 
   setNewActivityAdded = () => {
-    this.setState({
-      newActivityAddedFlipped: !this.state.newActivityAddedFlipped,
-    });
+    this.setState(prevState => ({
+      newActivityAddedFlipped: !prevState.newActivityAddedFlipped,
+    }));
   }
 
   render() {
@@ -86,6 +109,7 @@ class PhotoShare extends React.Component {
             userIsLoggedIn={this.state.userIsLoggedIn}
             loggedInUserFirstName={this.state.loggedInUserFirstName}
             currentView={this.state.currentView}
+            authIsPending={this.state.authIsPending}
             onLoggedOut={this.setLoggedOut}
             onNewActivityAdded={this.setNewActivityAdded}
           />
@@ -106,6 +130,12 @@ class PhotoShare extends React.Component {
         <Grid item sm={9}>
           <Paper className="cs142-main-grid-item">
             {
+              this.state.authIsPending ?
+
+              null
+
+              :
+
               this.state.userIsLoggedIn ?
 
               <Switch>

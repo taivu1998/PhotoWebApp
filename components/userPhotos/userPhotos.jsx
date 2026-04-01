@@ -19,9 +19,7 @@ class UserPhotos extends React.Component {
     let model = axios.get(url);
     model.then(output => {
       this.setState({photos: output.data});
-      if (this.state.photos !== undefined) {
-        this.updateUser();
-      }
+      this.updateUser();
     })
     .catch(error => {
       if (error.response) console.log(error.response);
@@ -58,7 +56,7 @@ class UserPhotos extends React.Component {
     if (this.state.photos !== undefined) {
       for (let i = 0; i < this.state.photos.length; ++i) {
         listPhotos.push(
-          <div key={i}>
+          <div key={this.state.photos[i]._id}>
             <Photo 
               photo={this.state.photos[i]} 
               onNewUserInfo={this.props.onNewUserInfo} 

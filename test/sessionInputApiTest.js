@@ -72,6 +72,14 @@ describe('CS142 Photo App Session and Input API - ', function () {
             });
         });
 
+        it('errors getting the current session if not logged in', function (done) {
+            request(makeFullUrl('/admin/session'), function (error, response, body) {
+                assert(!error);
+                assert.strictEqual(response.statusCode, 401, 'HTTP response status code 401');
+                done();
+            });
+        });
+
         it('rejects logins to non-existent login_name', function(done) {
             request({
                 method: "POST",
@@ -122,6 +130,19 @@ describe('CS142 Photo App Session and Input API - ', function () {
                 done();
             });
 
+        });
+
+        it('can retrieve the current logged in session user', function(done) {
+            request({
+                method: "GET",
+                json: true,
+                url: makeFullUrl('/admin/session')
+            }, function (error, response, body) {
+                assert(!error);
+                assert.strictEqual(response.statusCode, 200, 'HTTP response status code 200');
+                assert.strictEqual(body.login_name, 'took');
+                done();
+            });
         });
 
         it('can logout when logged in', function(done) {
@@ -190,6 +211,20 @@ describe('CS142 Photo App Session and Input API - ', function () {
 
         });
 
+        it('recent activities includes the new comment immediately', function(done) {
+            request({
+                method: "GET",
+                json: true,
+                url: makeFullUrl('/recentActivities')
+            }, function (error, response, body) {
+                assert(!error);
+                assert.strictEqual(response.statusCode, 200, 'HTTP response status code 200');
+                assert.strictEqual(body[0].activity_type, 'A comment added.');
+                done();
+            });
+
+        });
+
         it('can get tooks photos again', function(done) {
             request({
                 method: "GET",
@@ -245,6 +280,31 @@ describe('CS142 Photo App Session and Input API - ', function () {
 
         });
 
+        it('rejects invalid visibility settings', function (done) {
+            var invalidPhotoName = 'invalid_visibility_' + String(new Date().valueOf()) + '.jpg';
+            var formData = {
+                uploadedphoto: {
+                    value: fs.createReadStream(__dirname + '/testPhoto.jpg'),
+                    options: {
+                        filename: invalidPhotoName,
+                        contentType: 'image/jpg'
+                    }
+                },
+                useVisibilityList: 'true',
+                visibilityList: 'not-json'
+            };
+
+            request.post({
+                url: makeFullUrl('/photos/new'),
+                formData: formData
+            }, function optionalCallback(err, response, body) {
+                assert(!err);
+                assert.strictEqual(response.statusCode, 400, 'HTTP response status code 400');
+                assert.strictEqual(body, 'Invalid visibility settings.');
+                done();
+            });
+        });
+
         it('can upload a photo', function (done) {
 
             var formData = {
@@ -265,6 +325,19 @@ describe('CS142 Photo App Session and Input API - ', function () {
                     return console.error('upload failed:', err);
                 }
                 assert.strictEqual(response.statusCode, 200, 'HTTP response status code 200');
+                done();
+            });
+        });
+
+        it('recent activities includes the uploaded photo immediately', function (done) {
+            request({
+                method: "GET",
+                json: true,
+                url: makeFullUrl('/recentActivities')
+            }, function (error, response, body) {
+                assert(!error);
+                assert.strictEqual(response.statusCode, 200, 'HTTP response status code 200');
+                assert.strictEqual(body[0].activity_type, 'A photo upload.');
                 done();
             });
         });

@@ -41,12 +41,13 @@ class UserList extends React.Component {
     let listUsers = [];
     if (this.state.users !== undefined) {
       for (let i = 0; i < this.state.users.length; ++i) {
+        const user = this.state.users[i];
 
         listUsers.push(
-          <div key={i}>
+          <div key={user._id}>
             <ListItem>
               <UserLink 
-                user={this.state.users[i]} 
+                user={user} 
                 loggedInUserId={this.props.loggedInUserId}
                 onNewUserInfo={this.props.onNewUserInfo} 
               />
@@ -54,7 +55,7 @@ class UserList extends React.Component {
             <ListItem>
               <LastActivity 
                 newActivityAddedFlipped={this.props.newActivityAddedFlipped}
-                user={this.state.users[i]} 
+                user={user} 
               />
             </ListItem>
             <Divider />

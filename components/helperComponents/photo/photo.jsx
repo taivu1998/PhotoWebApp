@@ -28,10 +28,17 @@ class Photo extends React.Component {
       this.setState({newComment: event.target.value});
     }
 
-    handleCommentSubmitClick = () => {
+    handleCommentSubmit = (event) => {
+      event.preventDefault();
+
+      const comment = this.state.newComment.trim();
+      if (comment === "") {
+        return;
+      }
+
       let url = "/commentsOfPhoto/" + this.props.photo._id;
       let body = {
-        comment: this.state.newComment,
+        comment: comment,
       };
       let model = axios.post(url, body);
       model.then(() => {
@@ -62,7 +69,7 @@ class Photo extends React.Component {
         <div className="cs142-photo-container">
           <Card style={{ backgroundColor: "#F0FFF0"}}>
             
-            <CardMedia component="img" image={link} />
+            <CardMedia component="img" image={link} alt="Uploaded user photo" />
             <CardContent>
               <Typography variant="h5" color="textSecondary">
                 Date Time: {this.props.photo.date_time}
@@ -70,7 +77,7 @@ class Photo extends React.Component {
             </CardContent>
             {listComments}
 
-            <form noValidate autoComplete="off" style={{width: "92%", margin: "20px"}}>
+            <form noValidate autoComplete="off" style={{width: "92%", margin: "20px"}} onSubmit={this.handleCommentSubmit}>
               <TextField 
                 className="cs142-photo-commentBox" 
                 label="New comment" 
@@ -91,7 +98,6 @@ class Photo extends React.Component {
                 type="submit"
                 // fullWidth
                 startIcon={<AddCommentIcon />}
-                onClick={this.handleCommentSubmitClick}
                 style={{margin: "10px"}}
               >
                 Add

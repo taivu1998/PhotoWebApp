@@ -4,7 +4,7 @@ import {
 } from '@material-ui/core';
 import PhotoAlbumIcon from '@material-ui/icons/PhotoAlbum';
 import './photoLink.css';
-import { HashRouter, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 /**
  * Define PhotoLink, a healper React componment of CS142 project #8.
@@ -25,9 +25,7 @@ class PhotoLink extends React.Component {
       return (
         <div className="cs142-photoLink-container">
           <Button variant="outlined" color="primary" onClick={this.handleNewUserInfo} startIcon={<PhotoAlbumIcon />}>
-            <HashRouter>
-              <Link to={link} className="cs142-photoLink-link">Photos</Link>
-            </HashRouter>
+            <Link to={link} className="cs142-photoLink-link">Photos</Link>
           </Button>
         </div>
       );

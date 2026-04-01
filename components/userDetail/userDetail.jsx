@@ -3,7 +3,7 @@ import {
   Typography
 } from '@material-ui/core';
 import axios from 'axios';
-import { HashRouter, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import './userDetail.css';
 import PhotoLink from '../helperComponents/photoLink/PhotoLink';
 
@@ -24,11 +24,10 @@ class UserDetail extends React.Component {
     let url = "/user/" + this.props.match.params.userId;
     let model = axios.get(url);
     model.then(output => {
-      this.setState({user: output.data});
-      if (this.state.user !== undefined) {
-        let name = this.state.user.first_name + " " + this.state.user.last_name;
-        this.props.onNewUserInfo(name, "Details");
-      }
+      let user = output.data;
+      this.setState({user: user});
+      let name = user.first_name + " " + user.last_name;
+      this.props.onNewUserInfo(name, "Details");
     })
     .catch(error => {
       if (error.response) console.log(error.response);
@@ -92,14 +91,13 @@ class UserDetail extends React.Component {
                   Most Recently Uploaded Photo: 
                 </Typography>
                 <figure className="cs142-userDetail-thumbnail-figure">
-                  <HashRouter>
-                    <Link to={"/photos/" + this.state.mostRecentPhoto.user_id} className="cs142-userDetail-link">
-                      <img 
-                        src={"/images/" + this.state.mostRecentPhoto.file_name} 
-                        className="cs142-userDetail-thumbnail-img"
-                      />
-                    </Link>
-                  </HashRouter>
+                  <Link to={"/photos/" + this.state.mostRecentPhoto.user_id} className="cs142-userDetail-link">
+                    <img 
+                      src={"/images/" + this.state.mostRecentPhoto.file_name} 
+                      className="cs142-userDetail-thumbnail-img"
+                      alt="Most recently uploaded photo"
+                    />
+                  </Link>
                   <figcaption className="cs142-userDetail-thumbnail-figcaption">
                     Date Time: {this.state.mostRecentPhoto.date_time}
                   </figcaption>
@@ -113,14 +111,13 @@ class UserDetail extends React.Component {
                   Photo Containing The Most Comments: 
                 </Typography>
                 <figure className="cs142-userDetail-thumbnail-figure">
-                  <HashRouter>
-                    <Link to={"/photos/" + this.state.photoWithMostComment.user_id} className="cs142-userDetail-link">
-                      <img 
-                        src={"/images/" + this.state.photoWithMostComment.file_name} 
-                        className="cs142-userDetail-thumbnail-img"
-                      />
-                    </Link>
-                  </HashRouter>
+                  <Link to={"/photos/" + this.state.photoWithMostComment.user_id} className="cs142-userDetail-link">
+                    <img 
+                      src={"/images/" + this.state.photoWithMostComment.file_name} 
+                      className="cs142-userDetail-thumbnail-img"
+                      alt="Photo with the most comments"
+                    />
+                  </Link>
                   <figcaption className="cs142-userDetail-thumbnail-figcaption">
                     Number of Comments: {this.state.photoWithMostComment.comments.length}
                   </figcaption>

@@ -7,7 +7,7 @@ import {
 } from '@material-ui/core';
 import CloudUploadIcon from '@material-ui/icons/CloudUpload';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
-import { HashRouter, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from 'axios';
 import './TopBar.css';
 
@@ -28,7 +28,7 @@ class TopBar extends React.Component {
 
   componentDidMount() {
     let model = axios.get("/test/info");
-    model.then(output => this.setState({version: output.data.__v}))
+    model.then(output => this.setState({version: output.data.version || output.data.__v}))
          .catch(error => {
            if (error.response) console.log(error.response);
          });
@@ -70,6 +70,14 @@ class TopBar extends React.Component {
           </Typography>
 
           {
+            this.props.authIsPending ?
+
+            <Typography variant="h5" color="inherit">
+              Loading Session
+            </Typography>
+
+            :
+
             this.props.userIsLoggedIn ?
 
             <div className="cs142-topbar-loginText">
@@ -79,14 +87,12 @@ class TopBar extends React.Component {
               <Button 
                 variant="contained"
                 color="secondary"
+                component={Link}
+                to="/activityfeed"
                 startIcon={<CloudUploadIcon />}
                 style={{marginLeft: "10px", marginRight: "10px", maxHeight: "50px"}}
               >
-                <HashRouter>
-                  <Link to="/activityfeed" className="cs142-topbar-link">
-                    Activities
-                  </Link>
-                </HashRouter>
+                Activities
               </Button>
               <Button 
                 variant="contained" 
@@ -100,14 +106,12 @@ class TopBar extends React.Component {
               <Button 
                 variant="contained"
                 color="secondary"
+                component={Link}
+                to="/photoupload"
                 startIcon={<CloudUploadIcon />}
                 style={{marginLeft: "10px", marginRight: "10px", maxHeight: "50px"}}
               >
-                <HashRouter>
-                  <Link to="/photoupload" className="cs142-topbar-link">
-                    Add Photo
-                  </Link>
-                </HashRouter>
+                Add Photo
               </Button>
             </div>
 

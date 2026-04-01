@@ -32,7 +32,9 @@ class LoginForm extends React.Component {
     this.setState({loggedinPassword: event.target.value});
   }
 
-  handleLoginButtonClick = () => {
+  handleLoginSubmit = (event) => {
+    event.preventDefault();
+
     let body = {
       login_name: this.state.loggedinLoginName,
       password: this.state.loggedinPassword,
@@ -53,13 +55,8 @@ class LoginForm extends React.Component {
       this.setState({
         loggedinLoginName: undefined,
         loggedinPassword: undefined,
-        loggedinStatus: undefined,
+        loggedinStatus: error.response ? error.response.data : "Failed to login.",
       });
-      if (error.response) {
-        this.setState({
-          loggedinStatus: error.response.data,
-        })
-      }
     });
   }
 
@@ -69,7 +66,7 @@ class LoginForm extends React.Component {
         <Typography variant="h4" color="secondary">
           Login to Your Account
         </Typography>
-        <form noValidate autoComplete="off" style={{width: "50%", margin: "auto"}}>
+        <form noValidate autoComplete="off" style={{width: "50%", margin: "auto"}} onSubmit={this.handleLoginSubmit}>
           
           <TextField 
             className="cs142-loginForm-loginUsername" 
@@ -101,7 +98,6 @@ class LoginForm extends React.Component {
             size="large"
             type="submit"
             fullWidth
-            onClick={this.handleLoginButtonClick}
             style={{marginTop: "20px", marginBottom: "20px"}}
           >
             Log In

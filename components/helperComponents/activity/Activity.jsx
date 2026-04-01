@@ -20,6 +20,16 @@ class Activity extends React.Component {
     }
 
     componentDidMount() {
+      this.updateUserName();
+    }
+
+    componentDidUpdate(prevProps) {
+      if (prevProps.activity.user_id !== this.props.activity.user_id) {
+        this.updateUserName();
+      }
+    }
+
+    updateUserName = () => {
       let url = "/user/" + this.props.activity.user_id;
       let model = axios.get(url);
       model.then(output => {
@@ -34,23 +44,23 @@ class Activity extends React.Component {
     render() {
       let activityTextSize = this.props.type === "activity-feed" ? "h6" : "caption";
       let activityIconSize = this.props.type === "activity-feed" ? "large" : "small";
-      let containPhoto = this.props.activity.activity_type === "A comment added." || 
-                         this.props.activity.activity_type === "A photo upload.";
+      let containPhoto = Boolean(this.props.activity.photo_file_name) &&
+                         (this.props.activity.activity_type === "A comment added." || 
+                         this.props.activity.activity_type === "A photo upload.");
       let activitDatetimeSize = this.props.type === "activity-feed" ? "20px" : "10px";
+      let actorName = this.state.userName || "A user";
 
-      let caption = "";
-      if (this.state.userName !== undefined) {
-        if (this.props.activity.activity_type === "User logging in.") {
-          caption = this.state.userName + " logged in.";
-        } else if (this.props.activity.activity_type === "User logging out.") {
-          caption = this.state.userName + " logged out.";
-        } else if (this.props.activity.activity_type === "User registering.") {
-          caption = this.state.userName + " registered a new account.";
-        } else if (this.props.activity.activity_type === "A photo upload.") {
-          caption = this.state.userName + " uploaded a new photo.";
-        } else if (this.props.activity.activity_type === "A comment added.") {
-          caption = this.state.userName + " commented on " + this.props.activity.photo_user_name + "\'s photo.";
-        }
+      let caption = actorName + " did something.";
+      if (this.props.activity.activity_type === "User logging in.") {
+        caption = actorName + " logged in.";
+      } else if (this.props.activity.activity_type === "User logging out.") {
+        caption = actorName + " logged out.";
+      } else if (this.props.activity.activity_type === "User registering.") {
+        caption = actorName + " registered a new account.";
+      } else if (this.props.activity.activity_type === "A photo upload.") {
+        caption = actorName + " uploaded a new photo.";
+      } else if (this.props.activity.activity_type === "A comment added.") {
+        caption = actorName + " commented on " + (this.props.activity.photo_user_name || "a user's") + "\'s photo.";
       }
 
       return (
@@ -71,6 +81,7 @@ class Activity extends React.Component {
                 <img 
                   src={"/images/" + this.props.activity.photo_file_name} 
                   className="cs142-activity-thumbnail-img"
+                  alt="Activity thumbnail"
                 />
                 :
                 <AccountCircleIcon 

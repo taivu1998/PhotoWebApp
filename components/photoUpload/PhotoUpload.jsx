@@ -34,7 +34,6 @@ class PhotoUpload extends React.Component {
       addVisibilityList: "No",
       userIdToName: undefined,
       userIdsVisible: undefined,
-      userIdsChecked: [],
       photoUploadStatus: undefined,
     }
   }
@@ -89,7 +88,21 @@ class PhotoUpload extends React.Component {
 
       let model = axios.post("/photos/new", domForm);
       model.then(() => {
+        let resetUserIdsVisible = this.state.userIdsVisible;
+        if (resetUserIdsVisible !== undefined) {
+          resetUserIdsVisible = Object.keys(resetUserIdsVisible).reduce((acc, cur) => {
+            acc[cur] = false;
+            return acc;
+          }, {});
+        }
+
+        if (this.uploadInput) {
+          this.uploadInput.value = "";
+        }
+
         this.setState({
+          addVisibilityList: "No",
+          userIdsVisible: resetUserIdsVisible,
           photoUploadStatus: "Success.",
         });
         this.props.onNewPhotoUploaded();
@@ -102,6 +115,10 @@ class PhotoUpload extends React.Component {
             photoUploadStatus: error.response.data,
           });
         }
+      });
+    } else {
+      this.setState({
+        photoUploadStatus: "Missing file.",
       });
     }
   }
@@ -250,6 +267,16 @@ class PhotoUpload extends React.Component {
           <Alert variant="filled" severity="error">
             <AlertTitle>Error</AlertTitle>
             An error occurred. Please try again.
+          </Alert>
+        </Snackbar>
+        <Snackbar 
+          open={this.state.photoUploadStatus === "Invalid visibility settings."} 
+          autoHideDuration={5000} 
+          style={{textAlign: "left"}}
+        >
+          <Alert variant="filled" severity="error">
+            <AlertTitle>Error</AlertTitle>
+            Visibility settings were invalid. Please review them and try again.
           </Alert>
         </Snackbar>
 
